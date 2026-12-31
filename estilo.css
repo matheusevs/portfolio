@@ -1,0 +1,115 @@
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/fonte/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --cinza: #e5e7ec;      /* fundo da foto */
+  --papel: #ffffff;
+  --tinta: #0b0f1a;
+  --tinta-2: #475066;
+  --linha: #cdd2dd;
+  --azul: #1b39d6;       /* luz azul da foto */
+  --azul-escuro: #132aa3;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 1.0625rem/1.6 "Archivo", "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h1, h2, h3 { font-stretch: 112%; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 750; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--azul); text-underline-offset: .2em; }
+a:hover { color: var(--azul-escuro); }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 4px; }
+section, footer { scroll-margin-top: 1rem; }
+
+.largura { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.pular { position: absolute; left: -99rem; background: var(--papel); padding: .75rem 1rem; z-index: 1; }
+.pular:focus { left: 1rem; top: 1rem; }
+
+/* Abertura: azul da luz da foto, com o retrato apoiado na borda de baixo */
+.abertura { background: var(--azul); color: #fff; }
+.topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.5rem; }
+.topo a { color: #fff; text-decoration: none; }
+.topo a:hover { text-decoration: underline; }
+.marca { font-weight: 750; font-stretch: 112%; }
+.topo nav { display: flex; gap: 1.5rem; }
+.apresentacao { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+.apresentacao-texto { align-self: center; padding-block: 3rem 4.5rem; }
+h1 { font-size: clamp(2.4rem, 5.3vw, 4.1rem); font-weight: 800; }
+.apresentacao-texto p { margin-top: 1.5rem; font-size: 1.2rem; max-width: 35rem; }
+.retrato { width: 100%; aspect-ratio: 9 / 10; object-fit: cover; object-position: 45% 100%; background: var(--cinza); border-radius: 20px 20px 0 0; }
+.abertura :focus-visible { outline-color: #fff; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.botao { display: inline-block; padding: .85rem 1.5rem; border-radius: 999px; border: 2px solid var(--azul); background: var(--azul); color: #fff; font-weight: 650; text-decoration: none; }
+.botao:hover { background: var(--azul-escuro); border-color: var(--azul-escuro); color: #fff; }
+.botao-branco { background: #fff; border-color: #fff; color: var(--azul); }
+.botao-branco:hover { background: var(--cinza); border-color: var(--cinza); color: var(--azul-escuro); }
+.botao-contorno { background: transparent; border-color: #fff; }
+.botao-contorno:hover { background: #fff; border-color: #fff; color: var(--azul); }
+
+.projetos { padding-block: clamp(4rem, 9vw, 7rem); }
+.projeto { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.projeto + .projeto { margin-top: clamp(4.5rem, 9vw, 7rem); }
+.projeto-invertido { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+.projeto-invertido .projeto-imagem { order: 2; }
+.projeto-imagem img { border-radius: 14px; border: 1px solid var(--linha); }
+.projeto h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 750; }
+.projeto-texto { display: grid; gap: 1rem; justify-items: start; }
+.projeto-texto p, .projeto-texto li { color: var(--tinta-2); }
+.projeto-texto .resumo { color: var(--tinta); font-size: 1.2rem; font-weight: 550; line-height: 1.4; }
+.projeto-texto ul { padding-left: 1.15rem; display: grid; gap: .4rem; }
+.projeto-texto li::marker { color: var(--azul); }
+.projeto-texto .tecnologias { color: var(--tinta); font-weight: 600; }
+.projeto-texto .nota { font-size: .97rem; }
+.seguir { font-weight: 650; }
+
+.experiencia { padding-block: 0 clamp(4rem, 9vw, 7rem); }
+.cargo { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .5rem 3rem; padding-top: 2.25rem; }
+.cargo h3 { font-size: 1.35rem; font-weight: 700; }
+.cargo .periodo { color: var(--tinta-2); }
+.cargo div { display: grid; gap: .75rem; max-width: 42rem; }
+.cargo div p { color: var(--tinta-2); }
+.cargo div .funcao { color: var(--tinta); font-weight: 600; margin-top: -.5rem; }
+
+.detalhes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 6vw, 5rem); margin-top: clamp(4rem, 8vw, 6rem); }
+.detalhes h2 { font-size: 1.6rem; }
+.detalhes dl { display: grid; gap: 1.1rem; margin-top: 1.4rem; }
+.detalhes dt { font-weight: 650; }
+.detalhes dd { color: var(--tinta-2); }
+
+.contato { background: var(--tinta); color: #fff; padding-block: clamp(4rem, 9vw, 6.5rem); }
+.contato h2 { font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 800; max-width: 17ch; }
+.contato p { margin: 1.25rem 0 2rem; font-size: 1.2rem; }
+.contato a { color: #fff; }
+.contato :focus-visible { outline-color: #fff; }
+.contato .botao-branco { color: var(--tinta); overflow-wrap: anywhere; }
+.contato .botao-branco:hover { color: var(--tinta); }
+.redes { list-style: none; padding: 0; display: flex; gap: 1.75rem; margin-top: 2.5rem; font-weight: 600; }
+
+@media (max-width: 52rem) {
+  .apresentacao { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .apresentacao-texto { padding-block: 2rem 2.5rem; }
+  .retrato { width: min(100%, 24rem); margin-inline: auto; aspect-ratio: 1; }
+  .projeto, .projeto-invertido, .cargo, .detalhes { grid-template-columns: minmax(0, 1fr); }
+  .projeto-invertido .projeto-imagem { order: 0; }
+}
+@media (max-width: 26rem) {
+  .topo nav { gap: 1.15rem; }
+  .botao { padding-inline: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .retrato, .topo nav, .acoes { display: none; } .abertura, .contato { background: none; color: inherit; } .abertura a, .contato a { color: inherit; } }
